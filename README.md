@@ -16,14 +16,14 @@ A Jellyfin plugin that provides an API endpoint to merge the "Next Up" and "Cont
 
 1. In Jellyfin, go to **Dashboard** > **Plugins** > **Repositories**
 2. Click **Add Repository**
-3. Enter the manifest URL: `https://raw.githubusercontent.com/yourusername/jellyfin-nextup-merger/main/manifest.json`
+3. Enter the manifest URL: `https://raw.githubusercontent.com/TarjeiMykland/NextUpMerger/master/manifest.json`
 4. Go to **Plugins** > **Catalog**
 5. Find "NextUp Merger" and click **Install**
 6. Restart Jellyfin
 
 ### Method 2: Manual Installation
 
-1. Download the latest release from the [Releases](https://github.com/yourusername/jellyfin-nextup-merger/releases) page
+1. Download the latest release from the [Releases](https://github.com/TarjeiMykland/NextUpMerger/releases) page
 2. Extract the `.dll` file to your Jellyfin plugins directory:
    - **Windows**: `%UserProfile%\AppData\Local\jellyfin\plugins`
    - **Linux**: `/var/lib/jellyfin/plugins`
@@ -113,8 +113,8 @@ The plugin works with default settings. No additional configuration is required.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/jellyfin-nextup-merger.git
-   cd jellyfin-nextup-merger
+   git clone https://github.com/TarjeiMykland/NextUpMerger.git
+   cd NextUpMerger
    ```
 
 2. Build the plugin:
@@ -164,7 +164,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 If you encounter any issues:
 
-1. Check the [Issues](https://github.com/yourusername/jellyfin-nextup-merger/issues) page
+1. Check the [Issues](https://github.com/TarjeiMykland/NextUpMerger/issues) page
 2. Create a new issue with detailed information about your problem
 3. Include your Jellyfin version and any relevant error messages
 
