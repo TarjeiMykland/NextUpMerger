@@ -1,0 +1,45 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  release:
+    types: [ published ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '6.0.x'
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build
+      run: dotnet build --configuration Release --no-restore
+    
+    - name: Test
+      run: dotnet test --configuration Release --no-build --verbosity normal
+    
+    - name: Publish
+      run: dotnet publish --configuration Release --no-build --output ./dist
+    
+    - name: Create Release Package
+      run: |
+        cd dist
+        zip -r JellyfinNextUpMerger-${{ github.ref_name }}.zip *
+    
+    - name: Upload Release Artifacts
+      if: github.event_name == 'release'
+      uses: actions/upload-artifact@v3
+      with:
+        name: JellyfinNextUpMerger-${{ github.ref_name }}
+        path: dist/JellyfinNextUpMerger-${{ github.ref_name }}.zip
