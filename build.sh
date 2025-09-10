@@ -26,17 +26,27 @@ if [ $? -eq 0 ]; then
     # Copy manifest file
     cp manifest.json "$OUTPUT_PATH"
     
-    # Create plugin package
+    # Create plugin package (Jellyfin expects a specific structure)
     PLUGIN_NAME="JellyfinNextUpMerger"
     VERSION="1.0.0"
-    PACKAGE_NAME="$PLUGIN_NAME-$VERSION.zip"
+    PACKAGE_NAME="$PLUGIN_NAME.zip"
     
     echo "Creating plugin package: $PACKAGE_NAME"
     
-    # Create zip package
-    cd "$OUTPUT_PATH"
-    zip -r "$PACKAGE_NAME" *
-    cd ..
+    # Create temporary directory for packaging
+    PACKAGE_DIR="$OUTPUT_PATH/package"
+    mkdir -p "$PACKAGE_DIR"
+    
+    # Copy only the DLL file to the package directory
+    cp "$OUTPUT_PATH/JellyfinNextUpMerger.dll" "$PACKAGE_DIR"
+    
+    # Create zip package with just the DLL
+    cd "$PACKAGE_DIR"
+    zip -r "../$PACKAGE_NAME" *
+    cd ../..
+    
+    # Clean up temporary directory
+    rm -rf "$PACKAGE_DIR"
     
     echo "Plugin package created: $OUTPUT_PATH/$PACKAGE_NAME"
     echo "Installation instructions:"

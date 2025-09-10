@@ -26,15 +26,25 @@ if ($LASTEXITCODE -eq 0) {
     # Copy manifest file
     Copy-Item "manifest.json" $OutputPath
     
-    # Create plugin package
+    # Create plugin package (Jellyfin expects a specific structure)
     $pluginName = "JellyfinNextUpMerger"
     $version = "1.0.0"
-    $packageName = "$pluginName-$version.zip"
+    $packageName = "$pluginName.zip"
     
     Write-Host "Creating plugin package: $packageName" -ForegroundColor Yellow
     
-    # Create zip package
-    Compress-Archive -Path "$OutputPath\*" -DestinationPath "$OutputPath\$packageName" -Force
+    # Create temporary directory for packaging
+    $packageDir = "$OutputPath\package"
+    New-Item -ItemType Directory -Path $packageDir -Force | Out-Null
+    
+    # Copy only the DLL file to the package directory
+    Copy-Item "$OutputPath\JellyfinNextUpMerger.dll" $packageDir
+    
+    # Create zip package with just the DLL
+    Compress-Archive -Path "$packageDir\*" -DestinationPath "$OutputPath\$packageName" -Force
+    
+    # Clean up temporary directory
+    Remove-Item -Recurse -Force $packageDir
     
     Write-Host "Plugin package created: $OutputPath\$packageName" -ForegroundColor Green
     Write-Host "Installation instructions:" -ForegroundColor Cyan

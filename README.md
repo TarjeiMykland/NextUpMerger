@@ -1,13 +1,14 @@
 # Jellyfin NextUp Merger Plugin
 
-A Jellyfin plugin that merges the "Next Up" and "Continue Watching" sections into a single unified "Continue Watching" row.
+A Jellyfin plugin that provides an API endpoint to merge the "Next Up" and "Continue Watching" sections into a single unified "Continue Watching" row.
 
 ## Features
 
-- Combines Next Up and Continue Watching items into one section
-- Removes duplicates between the two sections
-- Sorts items by last watched date (most recent first)
-- Maintains Jellyfin's native UI and functionality
+- **API Endpoint**: Provides a REST API to get merged continue watching items
+- **Smart Merging**: Combines Next Up and Continue Watching items intelligently
+- **Duplicate Removal**: Removes duplicates between the two sections
+- **Configurable Sorting**: Sorts items by last watched date (most recent first)
+- **Easy Integration**: Simple API that can be used by frontend modifications
 
 ## Installation
 
@@ -15,7 +16,7 @@ A Jellyfin plugin that merges the "Next Up" and "Continue Watching" sections int
 
 1. In Jellyfin, go to **Dashboard** > **Plugins** > **Repositories**
 2. Click **Add Repository**
-3. Enter the repository URL: `https://github.com/yourusername/jellyfin-nextup-merger`
+3. Enter the manifest URL: `https://raw.githubusercontent.com/yourusername/jellyfin-nextup-merger/main/manifest.json`
 4. Go to **Plugins** > **Catalog**
 5. Find "NextUp Merger" and click **Install**
 6. Restart Jellyfin
@@ -27,10 +28,88 @@ A Jellyfin plugin that merges the "Next Up" and "Continue Watching" sections int
    - **Windows**: `%UserProfile%\AppData\Local\jellyfin\plugins`
    - **Linux**: `/var/lib/jellyfin/plugins`
    - **Docker**: `/config/plugins`
-   - **Docker Compose**: Mount the plugins directory to your container
 3. Restart Jellyfin
 
-### Method 3: Build from Source
+## API Usage
+
+The plugin provides a REST API endpoint to get merged continue watching items:
+
+### Endpoint
+
+```
+GET /NextUpMerger/ContinueWatching?userId={userId}&limit={limit}
+```
+
+### Parameters
+
+- `userId` (required): The Jellyfin user ID
+- `limit` (optional): Maximum number of items to return (default: 50)
+
+### Example
+
+```bash
+curl "http://your-jellyfin-server/NextUpMerger/ContinueWatching?userId=12345678-1234-1234-1234-123456789012&limit=20"
+```
+
+### Response
+
+Returns a JSON array of media items that combines both Next Up and Continue Watching sections.
+
+## Frontend Integration
+
+To actually merge the sections in the Jellyfin web interface, you would need to:
+
+1. **Install this plugin** (provides the API)
+2. **Use a frontend modification** like:
+   - Custom CSS/JavaScript injection
+   - Browser extension
+   - Custom Jellyfin theme
+   - Another plugin that modifies the UI
+
+### Example Frontend Code
+
+```javascript
+// Fetch merged continue watching items
+async function getMergedContinueWatching(userId, limit = 50) {
+    try {
+        const response = await fetch(`/NextUpMerger/ContinueWatching?userId=${userId}&limit=${limit}`);
+        const items = await response.json();
+        return items;
+    } catch (error) {
+        console.error('Error fetching merged continue watching:', error);
+        return [];
+    }
+}
+
+// Use the merged items to replace the original sections
+async function replaceHomeSections() {
+    const userId = getCurrentUserId(); // Get current user ID
+    const mergedItems = await getMergedContinueWatching(userId);
+    
+    // Hide original Next Up and Continue Watching sections
+    document.querySelectorAll('.section[data-section="nextup"], .section[data-section="continuewatching"]').forEach(section => {
+        section.style.display = 'none';
+    });
+    
+    // Create new merged section
+    createMergedSection(mergedItems);
+}
+```
+
+## Configuration
+
+The plugin works with default settings. No additional configuration is required.
+
+## How It Works
+
+1. **API Endpoint**: The plugin provides a REST API endpoint
+2. **Data Merging**: Combines items from both Next Up and Continue Watching sections
+3. **Smart Processing**: Removes duplicates and sorts by last watched date
+4. **Frontend Integration**: The API can be consumed by frontend modifications
+
+## Development
+
+### Building from Source
 
 1. Clone the repository:
    ```bash
@@ -50,49 +129,25 @@ A Jellyfin plugin that merges the "Next Up" and "Continue Watching" sections int
 3. Copy the generated DLL from the `dist` folder to your Jellyfin plugins directory
 4. Restart Jellyfin
 
-## How It Works
-
-The plugin:
-
-1. **Retrieves Data**: Gets items from both the "Next Up" and "Continue Watching" sections
-2. **Merges Items**: Combines both lists into a single collection
-3. **Removes Duplicates**: Eliminates any items that appear in both sections
-4. **Sorts Results**: Orders items by last watched date (most recent first)
-5. **Displays Unified List**: Shows the merged results as a single "Continue Watching" row
-
-## Configuration
-
-The plugin works automatically once installed. No additional configuration is required.
-
-## Requirements
-
-- Jellyfin 10.8.0 or later
-- .NET 6.0 runtime
-
-## Development
-
-### Building from Source
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/jellyfin-nextup-merger.git
-   cd jellyfin-nextup-merger
-   ```
-
-2. Build the plugin:
-   ```bash
-   dotnet build --configuration Release
-   ```
-
-3. The compiled plugin will be in `bin/Release/net6.0/`
-
 ### Project Structure
 
-- `Plugin.cs` - Main plugin class
+- `NextUpMergerPlugin.cs` - Main plugin class
 - `NextUpMergerService.cs` - Core merging logic
-- `NextUpMergerController.cs` - API endpoints
-- `PluginServiceRegistration.cs` - Dependency injection setup
+- `NextUpMergerApiController.cs` - REST API endpoints
 - `manifest.json` - Plugin metadata
+
+## Limitations
+
+- **API Only**: This plugin provides an API endpoint but doesn't directly modify the Jellyfin UI
+- **Frontend Required**: You need additional frontend code to actually merge the sections in the interface
+- **Jellyfin Version**: Requires Jellyfin 10.10.0 or later
+
+## Future Enhancements
+
+- Direct UI modification (requires deeper Jellyfin integration)
+- Configuration options for sorting and filtering
+- Custom section names and styling
+- Integration with Jellyfin's plugin system for UI modifications
 
 ## Contributing
 
@@ -107,15 +162,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support
 
-If you encounter any issues or have questions:
+If you encounter any issues:
 
 1. Check the [Issues](https://github.com/yourusername/jellyfin-nextup-merger/issues) page
 2. Create a new issue with detailed information about your problem
 3. Include your Jellyfin version and any relevant error messages
 
-## Changelog
+## Acknowledgments
 
-### Version 1.0.0
-- Initial release
-- Merges Next Up and Continue Watching sections
-- Removes duplicates and sorts by last watched date
+- Inspired by the [Custom Tabs plugin](https://github.com/IAmParadox27/jellyfin-plugin-custom-tabs) by IAmParadox27
+- Built for the Jellyfin community

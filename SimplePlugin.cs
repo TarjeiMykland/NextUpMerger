@@ -1,18 +1,20 @@
-using Jellyfin.Plugin;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using System;
 
 namespace JellyfinNextUpMerger;
 
 /// <summary>
-/// The main plugin class for NextUp Merger.
+/// Simple plugin class for NextUp Merger.
 /// </summary>
-public class Plugin : IPlugin
+public class SimplePlugin
 {
+    private readonly ILogger<SimplePlugin> _logger;
+
     /// <summary>
     /// Gets the plugin instance.
     /// </summary>
-    public static Plugin? Instance { get; private set; }
+    public static SimplePlugin? Instance { get; private set; }
 
     /// <summary>
     /// Gets the plugin name.
@@ -35,14 +37,21 @@ public class Plugin : IPlugin
     public Guid Id => Guid.Parse("a1b2c3d4-e5f6-7890-abcd-ef1234567890");
 
     /// <summary>
+    /// Initializes a new instance of the <see cref="SimplePlugin"/> class.
+    /// </summary>
+    /// <param name="logger">The logger.</param>
+    public SimplePlugin(ILogger<SimplePlugin> logger)
+    {
+        _logger = logger;
+    }
+
+    /// <summary>
     /// Initializes the plugin.
     /// </summary>
-    /// <param name="serviceProvider">The service provider.</param>
-    public void OnLoad(IServiceProvider serviceProvider)
+    public void OnLoad()
     {
         Instance = this;
-        var logger = serviceProvider.GetRequiredService<ILogger<Plugin>>();
-        logger.LogInformation("NextUp Merger plugin loaded successfully");
+        _logger.LogInformation("NextUp Merger plugin loaded successfully");
     }
 
     /// <summary>
@@ -50,6 +59,6 @@ public class Plugin : IPlugin
     /// </summary>
     public void OnUnload()
     {
-        // Cleanup if needed
+        _logger.LogInformation("NextUp Merger plugin unloaded");
     }
 }

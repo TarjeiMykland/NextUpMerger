@@ -32,14 +32,29 @@ jobs:
     - name: Publish
       run: dotnet publish --configuration Release --no-build --output ./dist
     
-    - name: Create Release Package
+    - name: Create Plugin Package
       run: |
         cd dist
-        zip -r JellyfinNextUpMerger-${{ github.ref_name }}.zip *
+        # Create package directory with just the DLL
+        mkdir -p package
+        cp JellyfinNextUpMerger.dll package/
+        # Create the plugin zip file
+        cd package
+        zip -r ../JellyfinNextUpMerger.zip *
+        cd ..
     
     - name: Upload Release Artifacts
       if: github.event_name == 'release'
       uses: actions/upload-artifact@v3
       with:
         name: JellyfinNextUpMerger-${{ github.ref_name }}
-        path: dist/JellyfinNextUpMerger-${{ github.ref_name }}.zip
+        path: dist/JellyfinNextUpMerger.zip
+    
+    - name: Create Release
+      if: github.event_name == 'release'
+      uses: softprops/action-gh-release@v1
+      with:
+        files: dist/JellyfinNextUpMerger.zip
+        generate_release_notes: true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

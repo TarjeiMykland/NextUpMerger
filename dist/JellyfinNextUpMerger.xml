@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>JellyfinNextUpMerger</name>
+    </assembly>
+    <members>
+        <member name="T:JellyfinNextUpMerger.BasicPlugin">
+            <summary>
+            Basic plugin class for NextUp Merger.
+            This is a simplified version that can build without Jellyfin-specific dependencies.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.BasicPlugin.Instance">
+            <summary>
+            Gets the plugin instance.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.BasicPlugin.Name">
+            <summary>
+            Gets the plugin name.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.BasicPlugin.Description">
+            <summary>
+            Gets the plugin description.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.BasicPlugin.Version">
+            <summary>
+            Gets the plugin version.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.BasicPlugin.Id">
+            <summary>
+            Gets the plugin ID.
+            </summary>
+        </member>
+        <member name="M:JellyfinNextUpMerger.BasicPlugin.#ctor(Microsoft.Extensions.Logging.ILogger{JellyfinNextUpMerger.BasicPlugin})">
+            <summary>
+            Initializes a new instance of the <see cref="T:JellyfinNextUpMerger.BasicPlugin"/> class.
+            </summary>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:JellyfinNextUpMerger.BasicPlugin.OnLoad">
+            <summary>
+            Initializes the plugin.
+            </summary>
+        </member>
+        <member name="M:JellyfinNextUpMerger.BasicPlugin.OnUnload">
+            <summary>
+            Called when the plugin is unloaded.
+            </summary>
+        </member>
+        <member name="M:JellyfinNextUpMerger.BasicPlugin.MergeItemsAsync(System.Collections.Generic.List{System.Object},System.Collections.Generic.List{System.Object})">
+            <summary>
+            Merges two lists of items (simplified version).
+            </summary>
+            <param name="nextUpItems">Next Up items.</param>
+            <param name="continueWatchingItems">Continue Watching items.</param>
+            <returns>Merged list of items.</returns>
+        </member>
+        <member name="T:JellyfinNextUpMerger.SimplePlugin">
+            <summary>
+            Simple plugin class for NextUp Merger.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.SimplePlugin.Instance">
+            <summary>
+            Gets the plugin instance.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.SimplePlugin.Name">
+            <summary>
+            Gets the plugin name.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.SimplePlugin.Description">
+            <summary>
+            Gets the plugin description.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.SimplePlugin.Version">
+            <summary>
+            Gets the plugin version.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.SimplePlugin.Id">
+            <summary>
+            Gets the plugin ID.
+            </summary>
+        </member>
+        <member name="M:JellyfinNextUpMerger.SimplePlugin.#ctor(Microsoft.Extensions.Logging.ILogger{JellyfinNextUpMerger.SimplePlugin})">
+            <summary>
+            Initializes a new instance of the <see cref="T:JellyfinNextUpMerger.SimplePlugin"/> class.
+            </summary>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:JellyfinNextUpMerger.SimplePlugin.OnLoad">
+            <summary>
+            Initializes the plugin.
+            </summary>
+        </member>
+        <member name="M:JellyfinNextUpMerger.SimplePlugin.OnUnload">
+            <summary>
+            Called when the plugin is unloaded.
+            </summary>
+        </member>
+    </members>
+</doc>
