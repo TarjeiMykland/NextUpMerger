@@ -59,6 +59,123 @@
             <param name="continueWatchingItems">Continue Watching items.</param>
             <returns>Merged list of items.</returns>
         </member>
+        <member name="T:JellyfinNextUpMerger.Plugin">
+            <summary>
+            Main plugin class for NextUp Merger.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.Plugin.Instance">
+            <summary>
+            Gets the plugin instance.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.Plugin.Name">
+            <summary>
+            Gets the plugin name.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.Plugin.Description">
+            <summary>
+            Gets the plugin description.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.Plugin.Version">
+            <summary>
+            Gets the plugin version.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.Plugin.Id">
+            <summary>
+            Gets the plugin ID.
+            </summary>
+        </member>
+        <member name="M:JellyfinNextUpMerger.Plugin.#ctor(Microsoft.Extensions.Logging.ILogger{JellyfinNextUpMerger.Plugin})">
+            <summary>
+            Initializes a new instance of the <see cref="T:JellyfinNextUpMerger.Plugin"/> class.
+            </summary>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:JellyfinNextUpMerger.Plugin.OnLoad">
+            <summary>
+            Initializes the plugin.
+            </summary>
+        </member>
+        <member name="M:JellyfinNextUpMerger.Plugin.OnUnload">
+            <summary>
+            Called when the plugin is unloaded.
+            </summary>
+        </member>
+        <member name="T:JellyfinNextUpMerger.PluginConfiguration">
+            <summary>
+            Plugin configuration for NextUp Merger.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.PluginConfiguration.IsEnabled">
+            <summary>
+            Gets or sets a value indicating whether the plugin is enabled.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.PluginConfiguration.MaxItems">
+            <summary>
+            Gets or sets the maximum number of items to display in the merged section.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.PluginConfiguration.ShowNextUpFirst">
+            <summary>
+            Gets or sets a value indicating whether to show Next Up items first.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.PluginConfiguration.RemoveDuplicates">
+            <summary>
+            Gets or sets a value indicating whether to remove duplicates.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.PluginConfiguration.SortOrder">
+            <summary>
+            Gets or sets the sort order for the merged items.
+            </summary>
+        </member>
+        <member name="P:JellyfinNextUpMerger.PluginConfiguration.Version">
+            <summary>
+            Gets or sets the plugin version.
+            </summary>
+        </member>
+        <member name="T:JellyfinNextUpMerger.SortOrder">
+            <summary>
+            Sort order options for merged items.
+            </summary>
+        </member>
+        <member name="F:JellyfinNextUpMerger.SortOrder.LastWatched">
+            <summary>
+            Sort by last watched date (most recent first).
+            </summary>
+        </member>
+        <member name="F:JellyfinNextUpMerger.SortOrder.DateAdded">
+            <summary>
+            Sort by date added (newest first).
+            </summary>
+        </member>
+        <member name="F:JellyfinNextUpMerger.SortOrder.Name">
+            <summary>
+            Sort by name (alphabetical).
+            </summary>
+        </member>
+        <member name="F:JellyfinNextUpMerger.SortOrder.SeriesEpisode">
+            <summary>
+            Sort by series name, then episode number.
+            </summary>
+        </member>
+        <member name="T:JellyfinNextUpMerger.PluginServiceRegistration">
+            <summary>
+            Service registration for the NextUp Merger plugin.
+            </summary>
+        </member>
+        <member name="M:JellyfinNextUpMerger.PluginServiceRegistration.RegisterServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Registers the plugin services with the dependency injection container.
+            </summary>
+            <param name="serviceCollection">The service collection.</param>
+        </member>
         <member name="T:JellyfinNextUpMerger.SimplePlugin">
             <summary>
             Simple plugin class for NextUp Merger.

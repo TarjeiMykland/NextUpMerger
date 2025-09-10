@@ -10,8 +10,8 @@
     "versions": [
       {
         "version": "1.0.0",
-        "changelog": "Initial release - API endpoint for merging Next Up and Continue Watching sections",
-        "targetAbi": "10.10.0.0",
+        "changelog": "Prealpha section merger for jellyfin",
+        "targetAbi": "10.8.0.0",
         "sourceUrl": "https://github.com/TarjeiMykland/NextUpMerger/releases/download/1.0.0/JellyfinNextUpMerger.zip",
         "checksum": "",
         "timestamp": "2024-01-01T00:00:00Z"
